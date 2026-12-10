@@ -71,6 +71,18 @@
             <button class="matrix-btn" onclick="runCoreMath('mul', '*')">MUL (A * B)</button>
             <button class="matrix-btn" onclick="runCoreMath('div', '/')">DIV (A / B)</button>
         </div>
+        <div class="action-row">
+            <button class="matrix-btn" onclick="runCoreMath('pow', '^')">Exponents (A ^ B)</button>
+            <button class="matrix-btn" onclick="runCoreMath('mod', '%')">Modulo (A % B)</button>
+            <button class="matrix-btn" onclick="runCoreMath('root', '√')">Square Root (√A<sup>b</sup>)</button>
+            <button class="matrix-btn" onclick="runCoreMath('log', 'log')">Logarithm (A)</button>
+        </div>
+        <div class="action-row">
+            <button class="matrix-btn" onclick="runCoreMath('sin', 'sin')">Sine (A)</button>
+            <button class="matrix-btn" onclick="runCoreMath('cos', 'cos')">Cosine (A)</button>
+            <button class="matrix-btn" onclick="runCoreMath('tan', 'tan')">Tangent (A)</button>
+            <button class="matrix-btn" onclick="runCoreMath('atan', 'atan')">Arctangent (A)</button>
+        </div>
 
         <!-- ⚡ AUTOMATED SHEETS MODULE BANNER -->
         <div class="b2b-banner">
@@ -112,13 +124,21 @@
 
 <script>
 
-        async function runCoreMath(opEndpoint, opSymbol) {
+async function runCoreMath(opEndpoint, opSymbol) {
             const rawA = document.getElementById('valA').value.trim();
             const rawB = document.getElementById('valB').value.trim();
             const feed = document.getElementById('terminalFeed');
 
-            if (!rawA || !rawB) {
-                alert("Core Input Pipeline requires valid numeric strings in both Value A and Value B.");
+            const unaryOps = ["log", "sin", "cos", "tan", "atan"];
+            const isUnary = unaryOps.includes(opEndpoint);
+            const isOptionalB = opEndpoint === "root";
+
+            if (!rawA || (!isUnary && !isOptionalB && !rawB)) {
+                alert(
+                    (!isUnary && !isOptionalB)
+                        ? "Core Input Pipeline requires valid numeric strings in both Value A and Value B."
+                        : "Core Input Pipeline requires a valid numeric string in Value A."
+                );
                 return;
             }
 
@@ -139,7 +159,6 @@
                 const endTime = performance.now();
                 const durationMs = (endTime - startTime).toFixed(4);
 
-                // If the worker returns 401, 403, 404, or 500, read the exact JSON payload
                 if (!response.ok) {
                     let errDetails = `HTTP ${response.status} ${response.statusText}`;
                     try {
@@ -157,27 +176,28 @@
                 const data = await response.json();
                 const resultVal = data.result || data.error || "Execution Error";
 
-                // Demote existing entries from 'latest' to 'history'
                 const currentLatest = feed.querySelectorAll('.log-entry.latest');
                 currentLatest.forEach(el => {
                     el.classList.remove('latest');
                     el.classList.add('history');
                 });
 
-                // Construct successful terminal output line
+                const opDisplay = isUnary
+                    ? `${opSymbol}(${rawA}) =`
+                    : (isOptionalB ? `${rawB || 2}√(${rawA}) =` : `${rawA} ${opSymbol} ${rawB} =`);
+
                 const entryCard = document.createElement('div');
                 entryCard.className = 'log-entry latest';
                 entryCard.innerHTML = `
-                    <span class="op-prefix">&gt;&gt; Operation:</span> <span class="op-math">${rawA} ${opSymbol} ${rawB} =</span><br>
+                    <span class="op-prefix">&gt;&gt; Operation:</span> <span class="op-math">${opDisplay}</span><br>
                     <strong class="result-text">${resultVal}</strong> 
                     <span class="telemetry-tag">[ ⚡ ${durationMs} ms ]</span>
-                    <span class="copy-link" onclick="copyString('${resultVal}', this)">[copy]</span>
+                    <span class="copy-link" onclick="copyString('${String(resultVal).replace(/'/g, "\\'")}', this)">[copy]</span>
                 `;
                 
                 feed.prepend(entryCard);
 
             } catch (err) {
-                // Catches browser CORS blocks, SSL issues, or dropped requests
                 const details = err.message || err.toString();
                 printLogEntry(feed, `>> Core Fault (Browser/CORS): ${details} | Check Console (F12) for origin flags.`, "#ef4444");
             }

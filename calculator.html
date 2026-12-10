@@ -66,24 +66,12 @@
 
         <!-- Action Buttons -->
         <div class="action-row">
-            <button class="matrix-btn" onclick="runCoreMath('Addition', '+')">Addition (A + B)</button>
-            <button class="matrix-btn" onclick="runCoreMath('Subtraction', '-')">Subtraction (A − B)</button>
-            <button class="matrix-btn" onclick="runCoreMath('Multiplication', '*')">Multiplication (A * B)</button>
-            <button class="matrix-btn" onclick="runCoreMath('Division', '/')">Division (A / B)</button>
+            <button class="matrix-btn" onclick="runCoreMath('add', '+')">ADD (A + B)</button>
+            <button class="matrix-btn" onclick="runCoreMath('sub', '-')">SUB (A − B)</button>
+            <button class="matrix-btn" onclick="runCoreMath('mul', '*')">MUL (A * B)</button>
+            <button class="matrix-btn" onclick="runCoreMath('div', '/')">DIV (A / B)</button>
         </div>
-        <div class="forge-actions" style="margin-top: 2px;">
-            <button class="matrix-btn" onclick="runCoreMath('Exponents', '^')">Exponents (A ^ B)</button>
-            <button class="matrix-btn" onclick="runCoreMath('Modulo', '%')">Modulo (A % B)</button>
-            <button class="matrix-btn" onclick="runCoreMath('Root', '√')">Root (√A<sup>b</sup>)</button>
-            <button class="matrix-btn" onclick="runCoreMath('Logarithm')">Logarithm (A)</button>
-           </div>
-        <div class="forge-actions" style="margin-top: 2px;">
-             <button class="matrix-btn" onclick="runCoreMath('Sine')">Sine (A)</button>
-             <button class="matrix-btn" onclick="runCoreMath('Cosine')">Cosine (A)</button>
-             <button class="matrix-btn" onclick="runCoreMath('Tangent')">Tangent (A)</button>
-             <button class="matrix-btn" onclick="runCoreMath('Arctangent')">Arctangent (A)</button>
-          </div>
-        
+
         <!-- ⚡ AUTOMATED SHEETS MODULE BANNER -->
         <div class="b2b-banner">
             <div class="b2b-info">
@@ -128,15 +116,9 @@
             const rawA = document.getElementById('valA').value.trim();
             const rawB = document.getElementById('valB').value.trim();
             const feed = document.getElementById('terminalFeed');
-            const unaryOps = ["log", "sin", "cos", "tan", "atan"];
-            const needsSecondInput = !unaryOps.includes(opEndpoint);
-            
-            if (!rawA || (needsSecondInput && !rawB)) {
-                alert(
-                    needsSecondInput
-                        ? "Core Input Pipeline requires valid numeric strings in both Value A and Value B."
-                        : "Core Input Pipeline requires a valid numeric string in Value A."
-                );
+
+            if (!rawA || !rawB) {
+                alert("Core Input Pipeline requires valid numeric strings in both Value A and Value B.");
                 return;
             }
 

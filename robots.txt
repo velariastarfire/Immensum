@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://immensum.app/sitemap.xml

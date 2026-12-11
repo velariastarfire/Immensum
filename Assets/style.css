@@ -436,7 +436,9 @@ body.calc-page {
     font-size: 3rem;
     background: var(--gold-text-gradient);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
+    color: transparent;
     margin-bottom: 1rem;
 }
 
@@ -467,7 +469,9 @@ body.calc-page {
     margin-bottom: 1rem;
     background: var(--gold-text-gradient);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
+    color: transparent;
 }
 
 .hero-section p {

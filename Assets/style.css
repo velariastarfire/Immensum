@@ -92,9 +92,7 @@ body.calc-page {
 }
 
 .kofi-nav-btn {
-    background-color: #5a1e96;
-    color: #ffffff;
-    padding: 0.35rem 0.75rem;
+
     border-radius: 6px;
     font-weight: bold;
     text-decoration: none;

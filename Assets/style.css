@@ -6,8 +6,8 @@
     --bg-space: #0b091a;
     --bg-space-gradient: radial-gradient(circle at 50% 0%, #1e1145 0%, #0b091a 70%);
     --card-bg: linear-gradient(145deg, #13112c, #0f0d24);
-    --card-border-cyan: rgba(0, 212, 255, 0.12);
-    --card-border-gold: rgba(255, 215, 0, 0.08);
+    --card-border-cyan: rgba(0, 212, 255, 0.1);
+    --card-border-gold: rgba(255, 215, 0, 0.05);
     --electric-cyan: #00d4ff;
     --electric-cyan-glow: rgba(0, 212, 255, 0.4);
     --gold-accent: #ffd700;
@@ -29,11 +29,16 @@ body {
     background-image: var(--bg-space-gradient);
     color: var(--text-primary);
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.5;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Calculator page only: fill the screen, keep footer at bottom */
+body.calc-page {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    overflow-x: hidden;
+    line-height: 1.5;
 }
 
 /* ==========================================================================
@@ -44,7 +49,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.75rem 1.5rem;
+    padding: 1.5rem 2rem;
     background: rgba(11, 9, 26, 0.85);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--card-border-cyan);
@@ -53,12 +58,20 @@ body {
     z-index: 100;
 }
 
+.calc-page .forge-header {
+    padding: 0.75rem 1.5rem;
+}
+
 .brand-name {
     font-weight: 800;
-    font-size: 1.35rem;
+    font-size: 1.4rem;
     letter-spacing: 2px;
     color: var(--gold-accent);
     text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.calc-page .brand-name {
+    font-size: 1.35rem;
 }
 
 .nav-links {
@@ -701,15 +714,25 @@ body {
 
 .forge-footer {
     background: var(--footer-bg);
-    padding: 1.25rem 1.5rem;
+    padding: 3rem 2rem;
     text-align: center;
     border-top: 1px solid var(--card-border-gold);
-    margin-top: 0;
-    font-size: 0.92rem;
+    margin-top: 6rem;
+    font-size: 0.9rem;
     color: var(--text-subtle);
 }
 
+.calc-page .forge-footer {
+    padding: 1.25rem 1.5rem;
+    margin-top: 0;
+    font-size: 0.92rem;
+}
+
 .legal-links {
+    margin-top: 1rem;
+}
+
+.calc-page .legal-links {
     margin-top: 0.5rem;
 }
 
@@ -733,7 +756,8 @@ body {
    ========================================================================== */
 
 @media screen and (max-width: 680px) {
-    .forge-header {
+    .forge-header,
+    .calc-page .forge-header {
         flex-direction: column;
         gap: 0.5rem;
         padding: 0.65rem 1rem;

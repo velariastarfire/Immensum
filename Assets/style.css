@@ -1,6 +1,15 @@
 /* ==========================================================================
    🌌 IMMENSUM MATRIX TERMINAL (TIGHTER + WIDER LAYOUT)
    ========================================================================== */
+body {
+    background-color: #05030a;
+    background-image: radial-gradient(circle at 50% 0%, #1e1145 0%, #05030a 70%);
+    color: #d1d5db;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
 
 .matrix-window {
     width: min(1220px, 95vw);

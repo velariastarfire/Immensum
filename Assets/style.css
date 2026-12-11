@@ -91,12 +91,29 @@ body.calc-page {
     color: var(--electric-cyan);
 }
 
-.kofi-nav-btn {
-
+.nav-links a.kofi-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #ffdd00;
+    color: #000000;
+    padding: 0.35rem 0.75rem;
     border-radius: 6px;
     font-weight: bold;
     text-decoration: none;
     white-space: nowrap;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.nav-links a.kofi-nav-btn:hover {
+    color: #000000;
+    box-shadow: 0 0 12px rgba(255, 221, 0, 0.5);
+    transform: translateY(-1px);
+}
+
+.nav-links a.kofi-nav-btn img {
+    height: 14px;
+    width: auto;
 }
 
 /* ==========================================================================

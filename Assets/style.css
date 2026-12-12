@@ -472,11 +472,11 @@ body.calc-page {
     font-size: 3.5rem;
     font-weight: 800;
     margin-bottom: 1rem;
-    color: #ffdb1a; /* Fixed the missing # so  is the true fallback */
-    background: var(---text-gradient);
+    background: var(--gold-text-gradient);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+    color: transparent;
 }
 
 .hero-section p {

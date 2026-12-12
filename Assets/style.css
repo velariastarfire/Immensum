@@ -63,15 +63,15 @@ body.calc-page {
 }
 
 .brand-name {
+    color: #ffdb1a;
     font-weight: 800;
     font-size: 1.4rem;
     letter-spacing: 2px;
-    color: #ffdb1a;
-    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
 }
 
 .calc-page .brand-name {
-    font-size: 1.35rem;
+   font-size: 1.35rem;
+   color: #ffdb1a;
 }
 
 .nav-links {

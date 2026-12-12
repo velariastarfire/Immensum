@@ -16,7 +16,7 @@
     --text-muted: #94a3b8;
     --text-subtle: #64748b;
     --footer-bg: #060512;
-    --color-scheme: dark;
+    color-scheme: dark;
 }
 
 *, *::before, *::after {
@@ -67,7 +67,7 @@ body.calc-page {
     font-weight: 800;
     font-size: 1.4rem;
     letter-spacing: 2px;
-    color: var(--gold-accent);
+    color: var(---accent);
     text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
 }
 
@@ -440,8 +440,8 @@ body.calc-page {
     font-size: 3.5rem;
     font-weight: 800;
     margin-bottom: 1rem;
-    color: #ffdb1a; /* Fixed the missing # so gold is the true fallback */
-    background: var(--gold-text-gradient);
+    color: #ffdb1a; /* Fixed the missing # so  is the true fallback */
+    background: var(---text-gradient);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -472,8 +472,8 @@ body.calc-page {
     font-size: 3.5rem;
     font-weight: 800;
     margin-bottom: 1rem;
-    color: #ffdb1a; /* Fixed the missing # so gold is the true fallback */
-    background: var(--gold-text-gradient);
+    color: #ffdb1a; /* Fixed the missing # so  is the true fallback */
+    background: var(---text-gradient);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -526,8 +526,8 @@ body.calc-page {
 }
 
 .cta-btn.btn-gold:hover {
-    background: #ffd700;
-    color: #0b091a;
+    background: #ffd700 !important;
+    color: #0b091a !important;
     border: 2px solid rgba(255, 215, 0, 0.4);
     box-shadow: 0 4px 14px rgba(0, 212, 255, 0.2);
     transform: translateY(-2px);

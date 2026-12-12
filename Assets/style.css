@@ -66,16 +66,14 @@ body.calc-page {
  font-weight: 800;
  font-size: 1.4rem;
  letter-spacing: 2px;
- color: var(--gold-accent);
- text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+ color: #ffd700;
 }
 
 .calc-page .brand-name {
  font-weight: 800;
  font-size: 1.4rem;
  letter-spacing: 2px;
- color: var(--gold-accent);
- text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+ color: #ffd700;
 }
 
 .nav-links {

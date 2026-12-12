@@ -642,8 +642,10 @@ body.calc-page {
 }
 
 .video-glow-frame video {
-    border-radius: 10px;
     display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
 }
 
 .pricing-section {

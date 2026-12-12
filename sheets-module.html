@@ -4,15 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Google Sheets Module | Immensum Engine</title>
-    <meta name="description" content="Run massive math natively inside your spreadsheet cells with infinite precision, zero setup, and in-memory privacy.">
+    <meta name="description" content="Do exact math on huge numbers and long decimals right inside Google Sheets. No rounding, no scientific notation, nothing to set up.">
     <meta name="application-name" content="Immensum Engine">
+    <link rel="canonical" href="https://immensum.app/sheets-module.html">
 
     <!-- Open Graph Properties -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Immensum Engine">
     <meta property="og:title" content="Google Sheets Module | Immensum Engine">
-    <meta property="og:description" content="Run massive math natively inside your spreadsheet cells with infinite precision, zero setup, and in-memory privacy.">
-    <meta property="og:image" content="Assets/Immensum_fbw.png">
+    <meta property="og:description" content="Do exact math on huge numbers and long decimals right inside Google Sheets. No rounding, no scientific notation, nothing to set up.">
+    <meta property="og:image" content="https://immensum.app/Assets/Immensum_fbw.png">
     <meta property="og:image:alt" content="Immensum Engine Google Sheets Module preview">
 
     <!-- JSON-LD Structured Data -->
@@ -25,16 +26,16 @@
       "operatingSystem": "Web, Google Sheets",
       "installUrl": "https://workspace.google.com/marketplace/app/immensum_engine/365139456554",
       "sameAs": "https://workspace.google.com/marketplace/app/immensum_engine/365139456554",
-      "description": "Run massive math natively inside your spreadsheet cells with infinite precision, zero setup, and in-memory privacy.",
-      "image": "Assets/ScreenShotSafe.jpg",
+      "description": "Do exact math on huge numbers and long decimals right inside Google Sheets. No rounding, no scientific notation, nothing to set up.",
+      "image": "https://immensum.app/Assets/ScreenShotSafe.jpg",
       "author": {
         "@type": "Person",
         "name": "Velaria Starfire"
       },
       "publisher": {
         "@type": "Organization",
-        "name": "Immensum Engine",
-        "url": "https://github.com/velariastarfire/Immensum"
+        "name": "Recursive Roots",
+        "url": "https://recursiveroots.lol"
       },
       "offers": [
         {
@@ -56,21 +57,22 @@
     </script>
 
     <!-- Microsoft Office JavaScript SDK API -->
-    <script src="https://microsoft.com" type="text/javascript"></script>
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js" type="text/javascript"></script>
 
-    <link rel="stylesheet" href="Assets/style.css">
+    <link rel="stylesheet" href="Assets/style.css?v=2">
 </head>
 <body>
 
     <!-- 🌌 NAV BAR -->
     <header class="forge-header">
-      <div class="logo-container" style="display: flex; align-items: center; gap: 0.75rem;">
+        <div class="logo-container" style="display: flex; align-items: center; gap: 0.75rem;">
             <a href="index.html" style="display: flex; align-items: center; gap: 0.75rem; text-decoration: none;">
                 <img src="Assets/Logo_32.png" alt="Immensum Engine Logo" style="width: 32px; height: 32px;">
                 <span class="brand-name">Immensum Engine</span>
             </a>
-       </div>
+        </div>
         <nav class="nav-links">
+            <a href="https://ko-fi.com/L2M32C7BID" target="_blank" rel="noopener noreferrer" class="kofi-nav-btn"><img src="https://storage.ko-fi.com/cdn/cup-border.png" alt="Ko-fi">Tips Appreciated</a>
             <a href="index.html">Home</a>
             <a href="calculator.html">Web Calculator</a>
             <a href="#pricing">Pricing</a>
@@ -83,14 +85,14 @@
 
         <div class="module-header">
             <h1>Immensum Engine</h1>
-            <p class="screenshot-caption">Run massive math natively inside your spreadsheet cells. Infinite precision. Zero setup.</p>
+            <p class="screenshot-caption">Exact math on huge numbers, right inside your spreadsheet cells. Nothing to set up.</p>
             <div style="margin-top: 1.5rem;">
                 <a href="https://workspace.google.com/marketplace/app/immensum_engine/365139456554" target="_blank" rel="noopener noreferrer" class="cta-btn btn-gold">
-                    Install From Google Workspace Marketplace
+                    Get It on Google Workspace Marketplace
                 </a>
             </div>
         </div>
-        
+
         <!-- 🎥 THE LIVE INTERFACE DEMO VIDEO -->
         <section class="showcase-section">
             <div class="video-glow-frame">
@@ -101,95 +103,94 @@
             </div>
         </section>
 
-        <!-- DESCRIPTION BLOCK -->
+        <!-- DESCRIPTION BLOCK: PRIVACY -->
         <section class="showcase-section">
             <div class="screenshot-card">
                 <div class="screenshot-caption">
-                    <h3 style="color: #fff; margin-bottom: 0.5rem;">🔒 Complete Privacy: Your Data Stays Yours</h3>
+                    <h3 style="color: #fff; margin-bottom: 0.5rem;">🔒 Your Data Stays Yours</h3>
                     <ul>
-                    <li><strong>In-Memory Processing:</strong> Immensum Engine reads your cells, runs the calculation variables instantly, and drops them from memory the microsecond the text result is returned. We never store, log, or keep your records.</li>
-                    <li><strong>Zero Website Accounts:</strong> You don't need to generate another user password here. Security and authentication are managed natively via Google’s secure OAuth protocols.</li>
-                    <li><strong>Pure Mathematics:</strong> Your spreadsheet hands us the raw variables, our engine processes the complex math, and we instantly send the precise results right back to your cells. Zero footprint, maximum security.</li>
-                  </ul>
-                </div>
-            </div>
-        </section>
-        
-        <!-- DESCRIPTION BLOCK (Fixed syntax error) -->
-        <section class="showcase-section">
-            <div class="screenshot-card">
-                <div class="screenshot-caption">
-                    <h3 style="color: #fff; margin-bottom: 0.5rem;">⚡ No More Rounding Disasters</h3>
-                    <p>Traditional spreadsheet tools silently round off the trailing values of huge numbers or force them into unreadable scientific notation like 1.23E+15. Immensum overrides this native limitation entirely, securing absolute mathematical accuracy down to the final digit.</p>
+                        <li><strong>Nothing gets saved:</strong> When you run a calculation, Immensum takes the numbers, does the math, and sends the answer straight back to your cell. It doesn't keep your data.</li>
+                        <li><strong>No new accounts:</strong> You sign in with your Google account, like any other add-on. There's no extra password to make or remember.</li>
+                        <li><strong>Just the math:</strong> Your sheet sends the numbers, and Immensum sends back the answer. That's all that moves.</li>
+                    </ul>
                 </div>
             </div>
         </section>
 
-        <!-- 📸 SCREENSHOT & VISUAL GALLERY -->
+        <!-- DESCRIPTION BLOCK: PRECISION -->
         <section class="showcase-section">
             <div class="screenshot-card">
                 <div class="screenshot-caption">
-                    <h3 style="color: #fff; margin-bottom: 0.5rem;">🧠 Fits Seamlessly Into Your Spreadsheet</h3>
-                    <p>Paste your activation key right into the secure sidebar layout. Control your computing options and watch live calculation results stream side-by-side with your active column cells—without distorting your cell code formulas or slowing down your page performance.</p>
+                    <h3 style="color: #fff; margin-bottom: 0.5rem;">⚡ No More Rounding Surprises</h3>
+                    <p>Regular spreadsheets quietly round off the end of big numbers, or squash them into scientific notation like 1.23E+15. Immensum keeps going: whole numbers stay exact, and decimals run up to 6,000 places.</p>
                 </div>
             </div>
         </section>
 
-<!-- 💎 IMMENSUM SUBSCRIPTION TIERS -->
+        <!-- DESCRIPTION BLOCK: SIDEBAR -->
+        <section class="showcase-section">
+            <div class="screenshot-card">
+                <div class="screenshot-caption">
+                    <h3 style="color: #fff; margin-bottom: 0.5rem;">🧠 Lives Right in Your Sidebar</h3>
+                    <p>Paste your license key into the Immensum sidebar and start calculating. Results show up right beside your columns, and your formulas and layouts stay exactly the way you set them up.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 💎 IMMENSUM SUBSCRIPTION TIERS -->
         <section id="pricing" class="pricing-section">
-            <h2>Get Core Access</h2>
-            <p>No hidden limits. No corporate runarounds. Just pure computation power.</p>
-            
+            <h2>Pick Your Plan</h2>
+            <p>Simple pricing, and you can cancel anytime.</p>
+
             <div class="pricing-flex-wrapper">
-                
+
                 <!-- Monthly Card -->
-            <div class="pricing-card monthly-variant">
-                <span class="card-badge blue-glow">Risk Free</span>
-                <h3 style="color: #fff; font-size: 1.6rem; margin-bottom: 1rem;">Monthly Core</h3>
-                <div class="price-display cyan-text">$33.99<span class="price-sub">/mo</span></div>
-                <p class="price-highlight-text" style="color: #ffd700; margin-bottom: 1rem;">7-Day Free Trial • Cancel Anytime</p>
-                <ul class="price-bullets" style="color: #cbd5e1; text-align: left; margin-bottom: 1.5rem; padding-left: 1.2rem; font-size: 0.95rem; line-height: 1.6;">
-                    <li><strong>Perfect for short-term audits</strong>, custom code modeling, or single project launches.</li>
-                    <li>Full access to the integrated Google Sheets™ sidebar engine tool.</li>
-                    <li>Instantly processes multi-hundred-digit arithmetic strings.</li>
-                    <li><strong>Test it completely risk-free</strong> during your 7-day trial window.</li>
-                </ul>
-                <a href="https://recursiveroots.lemonsqueezy.com/checkout/buy/45788cbb-224c-42da-b211-7d721734916a" target="_blank" class="btn-primary" style="display: block; text-align: center; text-decoration: none; box-sizing: border-box;">Start Free Trial</a>
-            </div>
+                <div class="pricing-card monthly-variant">
+                    <span class="card-badge blue-glow">Risk Free</span>
+                    <h3 style="color: #fff; font-size: 1.6rem; margin-bottom: 1rem;">Monthly Core</h3>
+                    <div class="price-display cyan-text">$33.99<span class="price-sub">/mo</span></div>
+                    <p class="price-highlight-text" style="color: #ffd700; margin-bottom: 1rem;">7-Day Free Trial • Cancel Anytime</p>
+                    <ul class="price-bullets" style="color: #cbd5e1; text-align: left; margin-bottom: 1.5rem; padding-left: 1.2rem; font-size: 0.95rem; line-height: 1.6;">
+                        <li><strong>Great for a one-time project</strong>, an audit, or just seeing how it works.</li>
+                        <li>The full Immensum sidebar, right inside Google Sheets™.</li>
+                        <li>Handles numbers hundreds of digits long.</li>
+                        <li><strong>Try it free for 7 days</strong> before you decide.</li>
+                    </ul>
+                    <a href="https://recursiveroots.lemonsqueezy.com/checkout/buy/45788cbb-224c-42da-b211-7d721734916a" target="_blank" class="btn-primary" style="display: block; text-align: center; text-decoration: none; box-sizing: border-box;">Start Free Trial</a>
+                </div>
 
-            <!-- Annual Card -->
-            <div class="pricing-card annual-variant">
-                <span class="card-badge gold-glow">Best Value</span>
-                <h3 style="color: #fff; font-size: 1.6rem; margin-bottom: 1rem;">Annual Engine</h3>
-                <div class="price-display gold-text">$374.99<span class="price-sub">/yr</span></div>
-                <p class="price-highlight-text" style="color: #00d4ff; margin-bottom: 1rem;">Save over $32 annually compared to monthly</p>
-                <ul class="price-bullets" style="color: #cbd5e1; text-align: left; margin-bottom: 1.5rem; padding-left: 1.2rem; font-size: 0.95rem; line-height: 1.6;">
-                    <li><strong>Built for permanent workflows</strong>, crypto analytics data pools, and production teams.</li>
-                    <li>Dedicated server processing priority for massive calculation batches.</li>
-                    <li>Seamless background integration that runs 24/7.</li>
-                    <li>Keep your focus entirely on the math—no subscription management friction.</li>
-                </ul>
-                <a href="https://recursiveroots.lemonsqueezy.com/checkout/buy/1b8307de-ac1e-4d5b-b475-e5fb810a356e" target="_blank" class="btn-primary" style="display: block; text-align: center; text-decoration: none; box-sizing: border-box; background: linear-gradient(135deg, #ffd700, #ff9900); color: #0b091a;">Activate Annual Key</a>
-            </div>
-
+                <!-- Annual Card -->
+                <div class="pricing-card annual-variant">
+                    <span class="card-badge gold-glow">Best Value</span>
+                    <h3 style="color: #fff; font-size: 1.6rem; margin-bottom: 1rem;">Annual Engine</h3>
+                    <div class="price-display gold-text">$374.99<span class="price-sub">/yr</span></div>
+                    <p class="price-highlight-text" style="color: #00d4ff; margin-bottom: 1rem;">Save over $32 a year compared to monthly</p>
+                    <ul class="price-bullets" style="color: #cbd5e1; text-align: left; margin-bottom: 1.5rem; padding-left: 1.2rem; font-size: 0.95rem; line-height: 1.6;">
+                        <li><strong>Made for ongoing work</strong>: regular reports, number-heavy analysis, and teams.</li>
+                        <li>Everything in Monthly, for less.</li>
+                        <li>Handles big batches of calculations across lots of rows.</li>
+                        <li>Pay once a year and stop thinking about it.</li>
+                    </ul>
+                    <a href="https://recursiveroots.lemonsqueezy.com/checkout/buy/1b8307de-ac1e-4d5b-b475-e5fb810a356e" target="_blank" class="btn-primary" style="display: block; text-align: center; text-decoration: none; box-sizing: border-box; background: linear-gradient(135deg, #ffd700, #ff9900); color: #0b091a;">Activate Annual Key</a>
+                </div>
 
             </div>
 
             <!-- Customer Key & Subscription Portal Link -->
             <div style="text-align: center; margin-top: 2rem;">
                 <p style="color: #8a8fb5; font-size: 0.95rem;">
-                    Already have an active key? 
+                    Already have a key?
                     <a href="https://recursiveroots.lemonsqueezy.com/billing" target="_blank" style="color: #00d4ff; text-decoration: underline; margin-left: 0.4rem;">Manage your subscription & keys →</a>
                 </p>
             </div>
         </section>
-        
+
     </main>
 
     <!-- 🛠️ FOOTER -->
     <footer class="forge-footer">
         <div class="footer-content">
-            <p>&copy; 2026 Immensum Engine. Powered by Velaria Starfire. Bridging the Impossible.</p>
+            <p>&copy; 2026 Immensum Engine, a <a href="https://recursiveroots.lol" style="color: inherit;">Recursive Roots</a> project. Powered by Velaria Starfire. Bridging the Impossible.</p>
             <nav class="legal-links">
                 <a href="privacy.html">Privacy Policy</a>
                 <span class="divider">|</span>
@@ -201,13 +202,13 @@
     </footer>
 
     <script type="text/javascript">
-    // Ensures Excel hooks into your landing page context without throwing a blank frame
+    // Lets Excel hook into this page without throwing a blank frame
     Office.onReady(function (info) {
         if (info.host === Office.HostType.Excel) {
             console.log("Immensum Engine validation verified by Excel Web.");
         }
     });
-</script>
+    </script>
 
 </body>
 </html>

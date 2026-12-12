@@ -633,6 +633,7 @@ body.calc-page {
 
 .video-glow-frame {
     position: relative;
+    align-self: start;
     border: 2px solid rgba(0, 212, 255, 0.3);
     border-radius: 16px;
     padding: 10px;
@@ -644,6 +645,7 @@ body.calc-page {
 .video-glow-frame video {
     display: block;
     width: 100%;
+    max-width: 100%;
     height: auto;
     margin: 0;
     padding: 0;

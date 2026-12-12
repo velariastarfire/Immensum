@@ -507,27 +507,30 @@ body.calc-page {
 .cta-btn.btn-cyan {
     background: #00d4ff;
     color: #0b091a;
+    border: 2px solid rgba(255, 215, 0, 0.4);
     box-shadow: 0 4px 14px rgba(0, 212, 255, 0.2);
 }
 
 .cta-btn.btn-cyan:hover {
-    background: #ffffff;
+    background: #00d4ff;
     color: #0b091a;
-    box-shadow: 0 6px 22px rgba(0, 212, 255, 0.5);
+    border: 2px solid rgba(255, 215, 0, 0.4);
+    box-shadow: 0 4px 14px rgba(0, 212, 255, 0.2);
     transform: translateY(-2px);
 }
 
 .cta-btn.btn-gold {
-    background: transparent;
-    color: #ffd700;
+    background: #ffd700;
+    color: #0b091a;
     border: 2px solid rgba(255, 215, 0, 0.4);
-    box-shadow: 0 4px 14px rgba(255, 215, 0, 0.05);
+    box-shadow: 0 4px 14px rgba(0, 212, 255, 0.2);
 }
 
 .cta-btn.btn-gold:hover {
     background: rgba(255, 215, 0, 0.1);
     border-color: #ffd700;
-    box-shadow: 0 6px 22px rgba(255, 215, 0, 0.2);
+    border: 2px solid rgba(255, 215, 0, 0.4);
+    box-shadow: 0 4px 14px rgba(0, 212, 255, 0.2);
     transform: translateY(-2px);
 }
 

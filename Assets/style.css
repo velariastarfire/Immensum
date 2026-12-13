@@ -475,7 +475,7 @@ body.calc-page {
 
 .screenshot-caption {
     color: var(--text-muted);
-    font-size: 1.1rem;
+    font-size: 1.rem;
     line-height: 1.6;
 }
 

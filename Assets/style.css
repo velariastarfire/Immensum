@@ -718,6 +718,7 @@ body.calc-page {
 
 .card-badge.blue-glow {
     background: linear-gradient(135deg, var(--electric-cyan), #0072ff);
+    color: #0b091a;
 }
 
 .card-badge.gold-glow {

@@ -1,7 +1,6 @@
 /* ==========================================================================
    🌌 IMMENSUM CORE DESIGN STYLE & DYNAMIC THEME ENGINE
    ========================================================================== */
-
 :root {
     --bg-space: #0b091a;
     --bg-space-gradient: radial-gradient(circle at 50% 0%, #1e1145 0%, #0b091a 70%);
@@ -795,6 +794,40 @@ body.calc-page {
     margin: 0 0.5rem;
     color: #334155;
 }
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.label-row label {
+    margin-bottom: 0;
+}
+
+.pi-btn {
+    background: #3b0d59;
+    color: #e9d5ff;
+    border: 1px solid #4c1d95;
+    border-radius: 4px;
+    padding: 2px 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.pi-btn:hover {
+    background: #581c87;
+    color: #ffffff;
+}
+
+.pi-btn:active {
+    background: #6b21a8;
+}
+
 
 /* ==========================================================================
    📱 MOBILE RESPONSIVE ADAPTATION

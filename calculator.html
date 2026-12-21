@@ -72,14 +72,14 @@
             <div class="input-block">
                 <div class="label-row">
                     <label for="valA">Value A</label>
-                    <button type="button" class="pi-btn" onclick="insertPi('valA')" title="Insert π">π</button>
+                    <button type="button" class="pi-btn" onclick="insertPi('valA')" title="Insert π" tabindex="-1">π</button>
                 </div>
                 <textarea id="valA" class="matrix-textarea" placeholder="Paste or type digits..."></textarea>
             </div>
             <div class="input-block">
                 <div class="label-row">
                     <label for="valB">Value B</label>
-                    <button type="button" class="pi-btn" onclick="insertPi('valB')" title="Insert π">π</button>
+                    <button type="button" class="pi-btn" onclick="insertPi('valB')" title="Insert π" tabindex="-1">π</button>
                 </div>
                 <textarea id="valB" class="matrix-textarea" placeholder="Paste or type digits..."></textarea>
             </div>
@@ -95,14 +95,14 @@
         <div class="action-row">
             <button class="matrix-btn" onclick="runCoreMath('pow', '^')">Exponents (A^B)</button>
             <button class="matrix-btn" onclick="runCoreMath('mod', '%')">Modulo (A%B)</button>
-            <button class="matrix-btn" onclick="runCoreMath('root', '√')">Square Root (√A<sup>b</sup>)</button>
+            <button class="matrix-btn" onclick="runCoreMath('root', '√')">Square Root (<sup><i>b</i></sup>√A)</button>
             <button class="matrix-btn" onclick="runCoreMath('log', 'log')">Logarithm (A)</button>
         </div>
         <div class="action-row">
             <button class="matrix-btn" onclick="runCoreMath('sin', 'sin')">Sine (A)</button>
             <button class="matrix-btn" onclick="runCoreMath('cos', 'cos')">Cosine (A)</button>
             <button class="matrix-btn" onclick="runCoreMath('tan', 'tan')">Tangent (A)</button>
-            <button class="matrix-btn" onclick="runCoreMath('atan', 'atan')">Arctangent (A)</button>
+            <button class="matrix-btn" onclick="runCoreMath('atan', 'atan')">Arctangent (A, <i>B</i>)</button>
         </div>
         
         

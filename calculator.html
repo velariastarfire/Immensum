@@ -225,13 +225,14 @@ async function runCoreMath(opEndpoint, opSymbol) {
         `;
         
         feed.prepend(entryCard);
-
-    } catch (err) {
-        const details = err.message || err.toString();
-        printLogEntry(feed, `>> Core Fault (Browser/CORS): ${details} | Check Console (F12) for origin flags.`, "#ef4444");
-    }
-}
-
+        
+            } catch (err) {
+                const isOffline = !navigator.onLine;
+                const msg = isOffline
+                    ? ">> Connection Lost: You appear to be offline."
+                    : ">> Free Demo Compute Limit Reached: That calculation exceeded the free server's CPU budget. Try fewer digits or a smaller exponent/root!";
+                printLogEntry(feed, msg, "#f59e0b");
+            }
 
         function printLogEntry(feed, text, color) {
             const errCard = document.createElement('div');
@@ -239,7 +240,7 @@ async function runCoreMath(opEndpoint, opSymbol) {
             errCard.style.color = color;
             errCard.innerText = text;
             feed.prepend(errCard);
-        }
+        }}
 
         function copyString(text, element) {
             navigator.clipboard.writeText(text).then(() => {

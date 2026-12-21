@@ -69,17 +69,22 @@
 
     <div class="matrix-body">
         <!-- Inputs -->
-        <div class="pipeline-grid">
-            <div class="input-block">
+    <div class="pipeline-grid">
+        <div class="input-block">
+            <div class="label-row">
                 <label for="valA">Value A</label>
-                <textarea id="valA" class="matrix-textarea" placeholder="Paste or type digits..."></textarea>
+                <button type="button" class="pi-btn" data-target="valA" title="Insert π">π</button>
             </div>
-            <div class="input-block">
-                <label for="valB">Value B</label>
-                <textarea id="valB" class="matrix-textarea" placeholder="Paste or type digits..."></textarea>
-            </div>
+            <textarea id="valA" class="matrix-textarea" placeholder="Paste or type digits..."></textarea>
         </div>
-
+        <div class="input-block">
+            <div class="label-row">
+                <label for="valB">Value B</label>
+                <button type="button" class="pi-btn" data-target="valB" title="Insert π">π</button>
+            </div>
+            <textarea id="valB" class="matrix-textarea" placeholder="Paste or type digits..."></textarea>
+        </div>
+    </div>
         <!-- Action Buttons -->
         <div class="action-row">
             <button class="matrix-btn" onclick="runCoreMath('add', '+')">Addition (A+B)</button>

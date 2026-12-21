@@ -69,22 +69,23 @@
 
     <div class="matrix-body">
         <!-- Inputs -->
-    <div class="pipeline-grid">
-        <div class="input-block">
-            <div class="label-row">
-                <label for="valA">Value A</label>
-                <button type="button" class="pi-btn" data-target="valA" title="Insert π">π</button>
+        <div class="pipeline-grid">
+            <div class="input-block">
+                <div class="label-row">
+                    <label for="valA">Value A</label>
+                    <button type="button" class="pi-btn" onclick="insertPi('valA')" title="Insert π">π</button>
+                </div>
+                <textarea id="valA" class="matrix-textarea" placeholder="Paste or type digits..."></textarea>
             </div>
-            <textarea id="valA" class="matrix-textarea" placeholder="Paste or type digits..."></textarea>
-        </div>
-        <div class="input-block">
-            <div class="label-row">
-                <label for="valB">Value B</label>
-                <button type="button" class="pi-btn" data-target="valB" title="Insert π">π</button>
+            <div class="input-block">
+                <div class="label-row">
+                    <label for="valB">Value B</label>
+                    <button type="button" class="pi-btn" onclick="insertPi('valB')" title="Insert π">π</button>
+                </div>
+                <textarea id="valB" class="matrix-textarea" placeholder="Paste or type digits..."></textarea>
             </div>
-            <textarea id="valB" class="matrix-textarea" placeholder="Paste or type digits..."></textarea>
         </div>
-    </div>
+        
         <!-- Action Buttons -->
         <div class="action-row">
             <button class="matrix-btn" onclick="runCoreMath('add', '+')">Addition (A+B)</button>
@@ -138,85 +139,153 @@
 </footer>
 
 <script>
+let browserPiCache = null;
 
-async function runCoreMath(opEndpoint, opSymbol) {
-            const rawA = document.getElementById('valA').value.trim();
-            const rawB = document.getElementById('valB').value.trim();
-            const feed = document.getElementById('terminalFeed');
+async function insertPi(targetId) {
+    const targetEl = document.getElementById(targetId);
+    const feed = document.getElementById('terminalFeed');
+    const labelName = targetId === 'valA' ? 'Value A' : 'Value B';
 
-            const unaryOps = ["log", "sin", "cos", "tan", "atan"];
-            const isUnary = unaryOps.includes(opEndpoint);
-            const isOptionalB = opEndpoint === "root";
+    const startTime = performance.now();
 
-            if (!rawA || (!isUnary && !isOptionalB && !rawB)) {
-                alert(
-                    (!isUnary && !isOptionalB)
-                        ? "Core Input Pipeline requires valid numeric strings in both Value A and Value B."
-                        : "Core Input Pipeline requires a valid numeric string in Value A."
-                );
+    try {
+        let piVal = browserPiCache;
+
+        if (!piVal) {
+            const response = await fetch("https://workers.dev", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({})
+            });
+
+            if (!response.ok) {
+                printLogEntry(feed, `>> Core Fault [HTTP ${response.status}]: Could not fetch π`, "#ef4444");
                 return;
             }
 
-            const startTime = performance.now();
-
-            try {
-                const response = await fetch(`https://google-bridge.velariastarfire.workers.dev/${opEndpoint}`, {
-                    method: "POST",
-                    headers: { 
-                        "Content-Type": "application/json" 
-                    },
-                    body: JSON.stringify({ 
-                        a: rawA, 
-                        b: rawB
-                    })
-                });
-
-                const endTime = performance.now();
-                const durationMs = (endTime - startTime).toFixed(4);
-
-                if (!response.ok) {
-                    let errDetails = `HTTP ${response.status} ${response.statusText}`;
-                    try {
-                        const errJson = await response.json();
-                        errDetails += ` | ${JSON.stringify(errJson)}`;
-                    } catch(e) {
-                        const text = await response.text();
-                        if (text) errDetails += ` | ${text}`;
-                    }
-
-                    printLogEntry(feed, `>> Core Fault [HTTP ${response.status}]: ${errDetails}`, "#ef4444");
-                    return;
-                }
-
-                const data = await response.json();
-                const resultVal = data.result || data.error || "Execution Error";
-
-                const currentLatest = feed.querySelectorAll('.log-entry.latest');
-                currentLatest.forEach(el => {
-                    el.classList.remove('latest');
-                    el.classList.add('history');
-                });
-
-                const opDisplay = isUnary
-                    ? `${opSymbol}(${rawA}) =`
-                    : (isOptionalB ? `${rawB || 2}√(${rawA}) =` : `${rawA} ${opSymbol} ${rawB} =`);
-
-                const entryCard = document.createElement('div');
-                entryCard.className = 'log-entry latest';
-                entryCard.innerHTML = `
-                    <span class="op-prefix">&gt;&gt; Operation:</span> <span class="op-math">${opDisplay}</span><br>
-                    <strong class="result-text">${resultVal}</strong> 
-                    <span class="telemetry-tag">[ ⚡ ${durationMs} ms ]</span>
-                    <span class="copy-link" onclick="copyString('${String(resultVal).replace(/'/g, "\\'")}', this)">[copy]</span>
-                `;
-                
-                feed.prepend(entryCard);
-
-            } catch (err) {
-                const details = err.message || err.toString();
-                printLogEntry(feed, `>> Core Fault (Browser/CORS): ${details} | Check Console (F12) for origin flags.`, "#ef4444");
+            const data = await response.json();
+            if (!data.result) {
+                printLogEntry(feed, `>> Core Fault: ${data.error || "No π returned"}`, "#ef4444");
+                return;
             }
+
+            piVal = data.result;
+            browserPiCache = piVal; // Cached in browser too for instant 0ms reuse!
         }
+
+        const endTime = performance.now();
+        const durationMs = (endTime - startTime).toFixed(4);
+
+        targetEl.value = piVal;
+
+        const currentLatest = feed.querySelectorAll('.log-entry.latest');
+        currentLatest.forEach(el => {
+            el.classList.remove('latest');
+            el.classList.add('history');
+        });
+
+        const entryCard = document.createElement('div');
+        entryCard.className = 'log-entry latest';
+        entryCard.innerHTML = `
+            <span class="op-prefix">&gt;&gt; Operation:</span> <span class="op-math">π → ${labelName}</span><br>
+            <strong class="result-text">${piVal}</strong> 
+            <span class="telemetry-tag">[ ⚡ ${durationMs} ms ]</span>
+            <span class="copy-link" onclick="copyString('${String(piVal).replace(/'/g, "\\'")}', this)">[copy]</span>
+        `;
+        feed.prepend(entryCard);
+
+    } catch (err) {
+        const details = err.message || err.toString();
+        printLogEntry(feed, `>> Core Fault (Browser/CORS): ${details}`, "#ef4444");
+    }
+}
+
+async function runCoreMath(opEndpoint, opSymbol) {
+    const rawA = document.getElementById('valA').value.trim();
+    const rawB = document.getElementById('valB').value.trim();
+    const feed = document.getElementById('terminalFeed');
+
+    const unaryOps = ["log", "sin", "cos", "tan"];
+    const isUnary = unaryOps.includes(opEndpoint);
+    const isOptionalB = opEndpoint === "root" || opEndpoint === "atan";
+
+    if (!rawA || (!isUnary && !isOptionalB && !rawB)) {
+        alert(
+            (!isUnary && !isOptionalB)
+                ? "Core Input Pipeline requires valid numeric strings in both Value A and Value B."
+                : "Core Input Pipeline requires a valid numeric string in Value A."
+        );
+        return;
+    }
+
+    const startTime = performance.now();
+
+    try {
+        const response = await fetch(`https://google-bridge.velariastarfire.workers.dev/${opEndpoint}`, {
+            method: "POST",
+            headers: { 
+                "Content-Type": "application/json" 
+            },
+            body: JSON.stringify({ 
+                a: rawA, 
+                b: rawB
+            })
+        });
+
+        const endTime = performance.now();
+        const durationMs = (endTime - startTime).toFixed(4);
+
+        if (!response.ok) {
+            let errDetails = `HTTP ${response.status} ${response.statusText}`;
+            try {
+                const errJson = await response.json();
+                errDetails += ` | ${JSON.stringify(errJson)}`;
+            } catch(e) {
+                const text = await response.text();
+                if (text) errDetails += ` | ${text}`;
+            }
+
+            printLogEntry(feed, `>> Core Fault [HTTP ${response.status}]: ${errDetails}`, "#ef4444");
+            return;
+        }
+
+        const data = await response.json();
+        const resultVal = data.result || data.error || "Execution Error";
+
+        const currentLatest = feed.querySelectorAll('.log-entry.latest');
+        currentLatest.forEach(el => {
+            el.classList.remove('latest');
+            el.classList.add('history');
+        });
+
+        let opDisplay;
+        if (isUnary) {
+            opDisplay = `${opSymbol}(${rawA}) =`;
+        } else if (opEndpoint === "root") {
+            opDisplay = `${rawB || 2}√(${rawA}) =`;
+        } else if (opEndpoint === "atan") {
+            opDisplay = rawB ? `atan2(${rawA}, ${rawB}) =` : `atan(${rawA}) =`;
+        } else {
+            opDisplay = `${rawA} ${opSymbol} ${rawB} =`;
+        }
+
+        const entryCard = document.createElement('div');
+        entryCard.className = 'log-entry latest';
+        entryCard.innerHTML = `
+            <span class="op-prefix">&gt;&gt; Operation:</span> <span class="op-math">${opDisplay}</span><br>
+            <strong class="result-text">${resultVal}</strong> 
+            <span class="telemetry-tag">[ ⚡ ${durationMs} ms ]</span>
+            <span class="copy-link" onclick="copyString('${String(resultVal).replace(/'/g, "\\'")}', this)">[copy]</span>
+        `;
+        
+        feed.prepend(entryCard);
+
+    } catch (err) {
+        const details = err.message || err.toString();
+        printLogEntry(feed, `>> Core Fault (Browser/CORS): ${details} | Check Console (F12) for origin flags.`, "#ef4444");
+    }
+}
+
 
         function printLogEntry(feed, text, color) {
             const errCard = document.createElement('div');
